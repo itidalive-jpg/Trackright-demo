@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackRight™ | Simplify Compliance. Amplify Accountability.</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom styles for hero background */
+        .hero-bg {
+            background-color: #f8fafc; /* slate-50 */
+            background-image: 
+                radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.05), transparent 30%),
+                radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.05), transparent 30%);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .status-green { background-color: #dcfce7; color: #166534; }
+        .status-yellow { background-color: #fef9c3; color: #854d0e; }
+        .status-red { background-color: #fee2e2; color: #991b1b; }
+        .status-blue { background-color: #dbeafe; color: #1e40af; }
+        .status-gray { background-color: #e5e7eb; color: #4b5563; }
+
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* For the modal */
+        .modal-backdrop {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 50; opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-backdrop.active { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.95); transition: transform 0.3s ease; }
+        .modal-backdrop.active .modal-content { transform: scale(1); }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+
+    <!-- Landing Page Container -->
+    <div id="landing-page-container">
+        <header class="absolute top-0 left-0 right-0 z-10 bg-transparent">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span class="text-2xl font-bold ml-2 text-slate-900">TrackRight™</span>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#features" class="text-slate-600 hover:text-blue-600 transition-colors">Features</a>
+                    <a href="#demo" class="text-slate-600 hover:text-blue-600 transition-colors">Demo</a>
+                    <a href="#why" class="text-slate-600 hover:text-blue-600 transition-colors">Why Us</a>
+                    <a href="#contact" class="text-slate-600 hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+                <a href="#" id="nav-book-demo" class="hidden md:inline-block bg-blue-600 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-700 transition-all shadow-sm">Book a Demo</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero-bg relative pt-32 pb-20 md:pt-48 md:pb-32">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Simplify Compliance.
+                        <br class="hidden md:block">
+                        <span class="text-blue-600">Amplify Accountability.</span>
+                    </h1>
+                    <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-slate-600">
+                        The definitive RegTech platform for Indian companies to streamline compliance, automate e-filings, and mitigate risk under all major regulations.
+                    </p>
+                    <div class="mt-10 flex justify-center items-center gap-4 flex-wrap">
+                        <a href="#" id="hero-book-demo" class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-all shadow-lg transform hover:scale-105">
+                            Book a Demo
+                        </a>
+                        <a href="#" id="explore-dashboard-btn" class="bg-white text-slate-700 font-semibold px-8 py-3 rounded-lg hover:bg-slate-100 transition-all shadow-lg border border-slate-200 transform hover:scale-105">
+                            Explore Dashboard
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Features Section -->
+            <section id="features" class="py-20 bg-white">
+                 <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900">All-in-One Compliance Management</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Everything you need to stay ahead of regulatory requirements.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Automated E-Filing</h3>
+                        <p class="text-slate-600">Direct, one-click e-filing for MCA, SEBI, RBI, and GST portals, eliminating manual effort and errors.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Smart Compliance Tracker</h3>
+                        <p class="text-slate-600">Dynamic calendar with automated deadlines, proactive alerts, and intelligent risk-level flagging.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-5">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Role-Based Collaboration</h3>
+                        <p class="text-slate-600">Assign tasks, track accountability, and manage workflows with secure, integrated e-signature support.</p>
+                    </div>
+                    <!-- Feature Card 4 -->
+                    <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 12c.2-1.2.2-2.5 0-3.7l1.2-1.6c.3-.4.2-.9-.2-1.2l-1.4-1.4c-.4-.3-.9-.2-1.2.2l-1.6 1.2c-1.2-.8-2.5-1-3.7-1h-1.8c-.4-.5-.9-.9-1.4-1.4l-1.4-1.4c-.3-.4-.8-.4-1.2 0l-1.4 1.4c-.5.4-.9.9-1.4 1.4H6.3c-1.2.2-2.5.2-3.7 0L1 6.2c-.4-.3-.9-.2-1.2.2L-1.6 7.8c-.3.4-.2.9.2 1.2l1.2 1.6c-.8 1.2-1 2.5-1 3.7v1.8c.2 1.2.2 2.5 0 3.7l-1.2 1.6c-.3.4-.2.9.2 1.2l1.4 1.4c.4.3.9.2 1.2-.2l1.6-1.2c1.2.8 2.5 1 3.7 1h1.8c.4.5.9.9 1.4 1.4l1.4 1.4c.3.4.8.4 1.2 0l1.4-1.4c.5-.4.9-.9 1.4-1.4h1.8c1.2-.2 2.5-.2 3.7 0l1.6 1.2c.4.3.9.2 1.2-.2l1.4-1.4c.3-.4.2-.9-.2-1.2l-1.2-1.6c.8-1.2 1-2.5 1-3.7V12z"/><circle cx="12" cy="12" r="4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Institutional Memory</h3>
+                        <p class="text-slate-600">Maintain a complete, searchable digital audit trail. Never lose track of past filings or communications.</p>
+                    </div>
+                     <!-- Feature Card 5 -->
+                    <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Secure Cloud Storage</h3>
+                        <p class="text-slate-600">All your data is encrypted and stored on sovereign Tier-IV data centers located within India.</p>
+                    </div>
+                     <!-- Feature Card 6 -->
+                    <div class="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">MIS & Reporting</h3>
+                        <p class="text-slate-600">Generate insightful reports for management and board members with customizable dashboards.</p>
+                    </div>
+                </div>
+            </div>
+            </section>
+
+            <!-- Platform Demo Preview Section -->
+            <section id="demo" class="py-20 bg-slate-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">An Intuitive Command Center</h2>
+                        <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Visualize your entire compliance landscape at a glance.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-2xl border border-slate-200">
+                        <div class="aspect-w-16 aspect-h-9">
+                            <img src="https://placehold.co/1200x675/E2E8F0/475569?text=Dashboard+UI+Preview" 
+                                 alt="TrackRight Dashboard Preview" 
+                                 class="rounded-xl w-full h-full object-cover"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1200x675/E2E8F0/475569?text=Preview+Unavailable';">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compliance Tracker Snapshot Section -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="lg:flex lg:items-center lg:justify-between">
+                        <div class="lg:w-1/2 mb-10 lg:mb-0">
+                            <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Never Miss a Deadline</h2>
+                            <p class="mt-4 text-lg text-slate-600">Our smart tracker gives you a bird's-eye view of all upcoming and pending compliances, with clear status and risk indicators.</p>
+                        </div>
+                        <div class="lg:w-1/2 bg-white p-6 rounded-2xl shadow-xl border border-slate-200">
+                            <div class="space-y-3">
+                                <div class="grid grid-cols-10 gap-4 text-sm font-semibold text-slate-500 px-4 pb-2 border-b">
+                                    <div class="col-span-3">Compliance</div>
+                                    <div class="col-span-2 text-center">Due Date</div>
+                                    <div class="col-span-2 text-center">Status</div>
+                                    <div class="col-span-2 text-center">Assigned To</div>
+                                    <div class="col-span-1 text-right">Risk</div>
+                                </div>
+                                <div class="grid grid-cols-10 gap-4 items-center bg-slate-50 p-4 rounded-lg">
+                                    <div class="col-span-3 font-semibold text-slate-800">GST Filing (GSTR-3B)</div>
+                                    <div class="col-span-2 text-center text-slate-600">20 Aug, 2025</div>
+                                    <div class="col-span-2 flex justify-center"><span class="status-pill status-green">Completed</span></div>
+                                    <div class="col-span-2 text-center text-slate-600">R. Sharma</div>
+                                    <div class="col-span-1 flex justify-end"><span class="status-pill status-green">Low</span></div>
+                                </div>
+                                <div class="grid grid-cols-10 gap-4 items-center bg-slate-50 p-4 rounded-lg">
+                                    <div class="col-span-3 font-semibold text-slate-800">SEBI LODR - Reg 33</div>
+                                    <div class="col-span-2 text-center font-semibold text-red-600">30 Aug, 2025</div>
+                                    <div class="col-span-2 flex justify-center"><span class="status-pill status-red">Overdue</span></div>
+                                    <div class="col-span-2 text-center text-slate-600">A. Gupta</div>
+                                    <div class="col-span-1 flex justify-end"><span class="status-pill status-red">High</span></div>
+                                </div>
+                                <div class="grid grid-cols-10 gap-4 items-center bg-slate-50 p-4 rounded-lg">
+                                    <div class="col-span-3 font-semibold text-slate-800">Board Meeting Minutes</div>
+                                    <div class="col-span-2 text-center text-slate-600">14 Sep, 2025</div>
+                                    <div class="col-span-2 flex justify-center"><span class="status-pill status-yellow">In Progress</span></div>
+                                    <div class="col-span-2 text-center text-slate-600">P. Patel</div>
+                                    <div class="col-span-1 flex justify-end"><span class="status-pill status-yellow">Med</span></div>
+                                </div>
+                                <div class="grid grid-cols-10 gap-4 items-center bg-slate-50 p-4 rounded-lg">
+                                    <div class="col-span-3 font-semibold text-slate-800">RBI - FLA Return</div>
+                                    <div class="col-span-2 text-center text-slate-600">15 Sep, 2025</div>
+                                    <div class="col-span-2 flex justify-center"><span class="status-pill status-blue">Upcoming</span></div>
+                                    <div class="col-span-2 text-center text-slate-600">S. Reddy</div>
+                                    <div class="col-span-1 flex justify-end"><span class="status-pill status-green">Low</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why TrackRight + Testimonials -->
+            <section id="why" class="py-20 bg-slate-50">
+                <div class="container mx-auto px-6">
+                     <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Built for Indian Enterprise</h2>
+                        <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Trusted by leading companies to navigate India's complex regulatory landscape.</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-semibold">Reduce Penalties</h3>
+                                    <p class="mt-1 text-slate-600">Mitigate financial risk with 99.9% filing accuracy and zero missed deadlines.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-semibold">Increase Efficiency</h3>
+                                    <p class="mt-1 text-slate-600">Save up to 80% of time spent on manual compliance tasks and follow-ups.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                                <div class="ml-4">
+                                    <h3 class="text-xl font-semibold">Enhance Governance</h3>
+                                    <p class="mt-1 text-slate-600">Create a transparent, auditable, and centralized system of record for all compliance activities.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-blue-600 text-white p-8 md:p-12 rounded-2xl shadow-lg">
+                            <svg class="w-10 h-10 text-blue-400 mb-4" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.33 6.984h5.344l-2.688 8h5.344l-2.688 8H9.33l2.688-8H6.672l2.656-8zM20 6.984h5.344l-2.688 8h5.344l-2.688 8H20l2.688-8h-5.344l2.656-8z"></path></svg>
+                            <blockquote class="text-xl md:text-2xl font-medium leading-relaxed">
+                                TrackRight™ has revolutionized how we handle compliance. The platform is intuitive, the support is excellent, and we've seen a significant reduction in our filing times and manual errors. It's a must-have for any growing company in India.
+                            </blockquote>
+                            <footer class="mt-8">
+                                <div class="flex items-center">
+                                    <img class="h-12 w-12 rounded-full object-cover" src="https://placehold.co/48x48/ffffff/334155?text=AM" alt="Anjali Mehta's photo">
+                                    <div class="ml-4">
+                                        <div class="text-base font-semibold text-white">Anjali Mehta</div>
+                                        <div class="text-base text-blue-200">CFO, AlphaCorp Solutions</div>
+                                    </div>
+                                </div>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer id="contact" class="bg-slate-900 text-slate-300">
+                <div class="container mx-auto px-6 py-12">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="col-span-1 md:col-span-2">
+                           <div class="flex items-center mb-4">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                               <span class="text-xl font-bold ml-2 text-white">TrackRight™</span>
+                           </div>
+                           <p class="max-w-md text-slate-400">TrackRight is a premier RegTech platform dedicated to helping Indian businesses achieve compliance excellence with ease and confidence.</p>
+                           <div class="mt-6 inline-flex items-center gap-2 bg-slate-800 text-slate-200 px-3 py-1.5 rounded-md text-sm font-semibold">
+                                <img src="https://flagcdn.com/in.svg" width="20" alt="Indian Flag">
+                                <span>Made for Indian Companies</span>
+                           </div>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold tracking-wider uppercase">Product</h3>
+                            <ul class="mt-4 space-y-2">
+                                <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                                <li><a href="#demo" class="hover:text-white transition-colors">Book a Demo</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Security</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold tracking-wider uppercase">Company</h3>
+                            <ul class="mt-4 space-y-2">
+                                <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-12 border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                        <p class="text-slate-400 text-sm">&copy; 2025 TrackRight Technologies Pvt. Ltd. All rights reserved.</p>
+                        <div class="flex space-x-4 mt-4 sm:mt-0">
+                            <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                            <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <a href="#" class="text-slate-400 hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Dashboard Container (initially hidden) -->
+    <div id="dashboard-container" class="hidden">
+        <div class="flex h-screen bg-slate-100">
+            <!-- Sidebar -->
+            <aside class="w-64 flex-shrink-0 bg-white border-r border-slate-200 flex flex-col">
+                <div class="h-16 flex items-center justify-center border-b border-slate-200 px-4">
+                    <div class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span class="text-xl font-bold ml-2 text-slate-900">TrackRight™</span>
+                    </div>
+                </div>
+                <nav class="flex-1 px-4 py-6 space-y-2">
+                    <a href="#" class="flex items-center px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 rounded-lg shadow-sm">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Dashboard
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                        Compliance Calendar
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+                        Reports
+                    </a>
+                    <a href="#" class="flex items-center px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-6.44A2.22 2.22 0 0 0 3.56 4.22v15.56A2.22 2.22 0 0 0 5.78 22h12.44A2.22 2.22 0 0 0 20.44 19.78v-6.44"></path><polyline points="16 2 16 8 22 8"></polyline><circle cx="7.5" cy="10.5" r="1.5"></circle><path d="M12 18.5c.83-1.17 2-2.5 2-2.5"></path><path d="M12 16a2 2 0 0 1-2-2c0-1.5 2-2.5 2-2.5"></path><path d="m14 14-2 2"></path><path d="m12 16-2 2"></path></svg>
+                        Audit Trails
+                    </a>
+                     <a href="#" id="back-to-home-btn" class="flex items-center px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Back to Home
+                    </a>
+                </nav>
+                <div class="p-4 border-t border-slate-200">
+                    <p class="text-xs text-slate-500">Simplify Compliance. Amplify Accountability.</p>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6">
+                    <div>
+                        <h1 class="text-xl font-semibold text-slate-900">Dashboard</h1>
+                        <p class="text-sm text-slate-500" id="current-date">Loading date...</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            <input type="text" placeholder="Search filings..." class="w-64 pl-10 pr-4 py-2 text-sm border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <button class="relative text-slate-500 hover:text-slate-800">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                            <span class="absolute -top-1 -right-1 flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span></span>
+                        </button>
+                        <div class="flex items-center gap-3">
+                            <img src="https://placehold.co/40x40/E2E8F0/475569?text=CS" alt="User Avatar" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">Priya Sharma</p>
+                                <p class="text-xs text-slate-500">Company Secretary</p>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="flex-1 overflow-y-auto p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                                <h2 class="text-lg font-semibold text-slate-900 mb-4">Upcoming & Pending Filings</h2>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm text-left">
+                                        <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                                            <tr>
+                                                <th scope="col" class="px-4 py-3">Compliance Type</th>
+                                                <th scope="col" class="px-4 py-3">Due Date</th>
+                                                <th scope="col" class="px-4 py-3">Assigned To</th>
+                                                <th scope="col" class="px-4 py-3">Status</th>
+                                                <th scope="col" class="px-4 py-3 text-center">Risk</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="upcoming-filings-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                                <div class="flex flex-wrap justify-between items-center mb-4 gap-4">
+                                    <h2 class="text-lg font-semibold text-slate-900">Institutional Memory / Archive</h2>
+                                    <div class="flex items-center gap-2">
+                                        <select id="filter-year" class="text-sm border border-slate-300 rounded-md px-2 py-1 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="all">All Years</option><option value="2025">2025</option><option value="2024">2024</option>
+                                        </select>
+                                        <select id="filter-type" class="text-sm border border-slate-300 rounded-md px-2 py-1 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="all">All Types</option><option value="MCA">MCA</option><option value="GST">GST</option><option value="SEBI">SEBI</option><option value="RBI">RBI</option>
+                                        </select>
+                                        <select id="filter-status" class="text-sm border border-slate-300 rounded-md px-2 py-1 focus:ring-blue-500 focus:border-blue-500">
+                                            <option value="all">All Statuses</option><option value="Filed">Filed</option><option value="Delayed">Delayed</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto max-h-96">
+                                    <table class="w-full text-sm text-left">
+                                        <thead class="text-xs text-slate-500 uppercase bg-slate-50 sticky top-0">
+                                            <tr>
+                                                <th scope="col" class="px-4 py-3">Filing</th>
+                                                <th scope="col" class="px-4 py-3">Filed On</th>
+                                                <th scope="col" class="px-4 py-3">Status</th>
+                                                <th scope="col" class="px-4 py-3">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="archive-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                                <h2 class="text-lg font-semibold text-slate-900 mb-4">Upload Center</h2>
+                                <form id="upload-form" class="space-y-4">
+                                    <div>
+                                        <label for="form-name" class="block text-sm font-medium text-slate-700 mb-1">Form Name</label>
+                                        <select id="form-name" name="form-name" class="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500" required>
+                                            <option value="MCA Form MGT-7A">MCA Form MGT-7A (Annual Return)</option><option value="MCA Form DIR-3 KYC">MCA Form DIR-3 KYC</option><option value="GSTR-1">GSTR-1 (Sales)</option><option value="SEBI Reg 30">SEBI Reg 30 (Disclosures)</option><option value="RBI FLA Return">RBI FLA Return</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="document-upload" class="block text-sm font-medium text-slate-700 mb-1">Document</label>
+                                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 border-dashed rounded-md">
+                                            <div class="space-y-1 text-center">
+                                                <svg class="mx-auto h-12 w-12 text-slate-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                                                <div class="flex text-sm text-slate-600">
+                                                    <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                                        <span>Upload a file</span>
+                                                        <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                                                    </label>
+                                                    <p class="pl-1">or drag and drop</p>
+                                                </div>
+                                                <p class="text-xs text-slate-500">PDF, DOCX, XLSX up to 10MB</p>
+                                            </div>
+                                        </div>
+                                        <p id="file-name-display" class="text-xs text-slate-500 mt-1"></p>
+                                    </div>
+                                    <div>
+                                        <label for="comments" class="block text-sm font-medium text-slate-700 mb-1">Comments</label>
+                                        <textarea id="comments" name="comments" rows="2" class="w-full text-sm border border-slate-300 rounded-md px-3 py-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Add any relevant comments..."></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-700 transition-all shadow-sm flex items-center justify-center gap-2">
+                                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+                                        Submit to Archive
+                                    </button>
+                                    <p id="upload-success" class="text-sm text-center text-green-600 font-medium hidden">Filing successfully added to archive!</p>
+                                </form>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                                <h2 class="text-lg font-semibold text-slate-900 mb-4">Notifications</h2>
+                                <ul id="notifications-list" class="space-y-4"></ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                                <h2 class="text-lg font-semibold text-slate-900 mb-4">User Access & Tasks</h2>
+                                <div id="user-list" class="space-y-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reassign Task Modal -->
+    <div id="reassign-modal" class="modal-backdrop">
+        <div class="modal-content bg-white w-full max-w-lg rounded-xl shadow-xl p-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-900">Reassign Tasks</h3>
+                    <p class="text-sm text-slate-500">Reassign tasks from <span id="modal-user-name" class="font-bold"></span>.</p>
+                </div>
+                <button id="close-modal-btn" class="text-slate-400 hover:text-slate-600">&times;</button>
+            </div>
+            <div id="modal-task-list" class="mt-4 max-h-64 overflow-y-auto space-y-2 pr-2"></div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button id="cancel-reassign-btn" class="px-4 py-2 text-sm font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200">Cancel</button>
+                <button id="confirm-reassign-btn" class="px-4 py-2 text-sm font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700">Confirm Reassignment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- NAVIGATION LOGIC ---
+        const landingPage = document.getElementById('landing-page-container');
+        const dashboardPage = document.getElementById('dashboard-container');
+        const exploreDashboardBtn = document.getElementById('explore-dashboard-btn');
+        const backToHomeBtn = document.getElementById('back-to-home-btn');
+        const bookDemoBtns = [document.getElementById('nav-book-demo'), document.getElementById('hero-book-demo')];
+
+        const showDashboard = (e) => {
+            e.preventDefault();
+            landingPage.classList.add('hidden');
+            dashboardPage.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+
+        const showLandingPage = (e) => {
+            e.preventDefault();
+            dashboardPage.classList.add('hidden');
+            landingPage.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        };
+        
+        exploreDashboardBtn.addEventListener('click', showDashboard);
+        backToHomeBtn.addEventListener('click', showLandingPage);
+        bookDemoBtns.forEach(btn => btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Thank you for your interest! A representative will contact you shortly to schedule a demo.');
+        }));
+
+
+        // --- DASHBOARD LOGIC (from previous version) ---
+        const SIMULATED_CURRENT_DATE = new Date('2025-08-07T10:43:00');
+        let users = [
+            { id: 1, name: 'Priya Sharma', role: 'Company Secretary', avatar: 'PS' },
+            { id: 2, name: 'Ankit Gupta', role: 'Compliance Officer', avatar: 'AG' },
+            { id: 3, name: 'Rohan Mehra', role: 'Legal Analyst', avatar: 'RM' },
+            { id: 4, name: 'Sunita Rao', role: 'Chartered Accountant', avatar: 'SR' },
+        ];
+        let upcomingFilings = [
+            { id: 1, type: 'MCA Form DPT-3', category: 'MCA', dueDate: '2025-08-09', assignedTo: 2, status: 'Pending' },
+            { id: 2, type: 'GSTR-3B Filing', category: 'GST', dueDate: '2025-08-20', assignedTo: 4, status: 'Pending' },
+            { id: 3, type: 'SEBI LODR - Reg 27', category: 'SEBI', dueDate: '2025-08-21', assignedTo: 1, status: 'Pending' },
+            { id: 4, type: 'MCA Form DIR-3 KYC', category: 'MCA', dueDate: '2025-09-30', assignedTo: 3, status: 'Pending' },
+            { id: 5, type: 'RBI FLA Return', category: 'RBI', dueDate: '2025-07-15', assignedTo: 4, status: 'Delayed' },
+        ];
+        let archive = [
+            { id: 101, type: 'MCA Form AOC-4', category: 'MCA', filedOn: '2025-07-29', status: 'Filed' },
+            { id: 102, type: 'GSTR-1', category: 'GST', filedOn: '2025-07-11', status: 'Filed' },
+            { id: 103, type: 'TDS Payment', category: 'Income Tax', filedOn: '2025-07-07', status: 'Filed' },
+            { id: 104, type: 'SEBI Insider Trading Report', category: 'SEBI', filedOn: '2024-10-15', status: 'Filed' },
+            { id: 105, type: 'MCA Form MGT-7', category: 'MCA', filedOn: '2024-09-25', status: 'Filed' },
+            { id: 106, type: 'GSTR-3B Filing', category: 'GST', filedOn: '2024-09-20', status: 'Delayed' },
+        ];
+        const notifications = [
+            { icon: 'alert', color: 'red', text: 'MCA Form DPT-3 due in 2 days!', time: '1h ago' },
+            { icon: 'alert', color: 'red', text: 'RBI FLA Return is overdue by 23 days.', time: '3h ago' },
+            { icon: 'info', color: 'blue', text: 'New task assigned: GSTR-3B Filing.', time: '1d ago' },
+            { icon: 'check', color: 'green', text: 'MCA Form AOC-4 was successfully filed.', time: '8d ago' },
+        ];
+        
+        const currentDateEl = document.getElementById('current-date');
+        const upcomingFilingsBody = document.getElementById('upcoming-filings-body');
+        const archiveBody = document.getElementById('archive-body');
+        const notificationsList = document.getElementById('notifications-list');
+        const userList = document.getElementById('user-list');
+        const uploadForm = document.getElementById('upload-form');
+        const uploadSuccessMsg = document.getElementById('upload-success');
+        const fileUploadInput = document.getElementById('file-upload');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const filterYear = document.getElementById('filter-year');
+        const filterType = document.getElementById('filter-type');
+        const filterStatus = document.getElementById('filter-status');
+        const modal = document.getElementById('reassign-modal');
+        const modalUserName = document.getElementById('modal-user-name');
+        const modalTaskList = document.getElementById('modal-task-list');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const cancelReassignBtn = document.getElementById('cancel-reassign-btn');
+        const confirmReassignBtn = document.getElementById('confirm-reassign-btn');
+
+        const getUserById = (id) => users.find(u => u.id === id);
+        const formatDate = (dateString) => new Date(dateString).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const getRiskProfile = (dueDateStr, status) => {
+            if (status === 'Filed' || status === 'Completed') return { level: 'Low', color: 'green', daysDiffText: 'Filed' };
+            if (status === 'Delayed') return { level: 'High', color: 'red', daysDiffText: 'Overdue' };
+            const dueDate = new Date(dueDateStr);
+            const diffTime = dueDate - SIMULATED_CURRENT_DATE;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) return { level: 'High', color: 'red', daysDiffText: `Overdue by ${Math.abs(diffDays)}d` };
+            if (diffDays <= 7) return { level: 'High', color: 'red', daysDiffText: `Due in ${diffDays}d` };
+            if (diffDays <= 30) return { level: 'Medium', color: 'yellow', daysDiffText: `Due in ${diffDays}d` };
+            return { level: 'Low', color: 'green', daysDiffText: `Due in ${diffDays}d` };
+        };
+        const getStatusPill = (status) => {
+            switch (status.toLowerCase()) {
+                case 'pending': return 'status-blue';
+                case 'filed': case 'completed': return 'status-green';
+                case 'delayed': return 'status-red';
+                default: return 'status-gray';
+            }
+        };
+
+        const renderUpcomingFilings = () => {
+            upcomingFilingsBody.innerHTML = '';
+            upcomingFilings.sort((a,b) => new Date(a.dueDate) - new Date(b.dueDate));
+            upcomingFilings.forEach(filing => {
+                const user = getUserById(filing.assignedTo);
+                const risk = getRiskProfile(filing.dueDate, filing.status);
+                upcomingFilingsBody.innerHTML += `<tr class="bg-white border-b hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">${filing.type}</td><td class="px-4 py-3 ${risk.color === 'red' ? 'font-semibold text-red-600' : 'text-slate-600'}">${formatDate(filing.dueDate)} <span class="text-xs">(${risk.daysDiffText})</span></td><td class="px-4 py-3">${user ? user.name : 'Unassigned'}</td><td class="px-4 py-3"><span class="status-pill ${getStatusPill(filing.status)}">${filing.status}</span></td><td class="px-4 py-3 text-center"><span class="status-pill status-${risk.color}">${risk.level}</span></td></tr>`;
+            });
+        };
+        const renderArchive = () => {
+            archiveBody.innerHTML = '';
+            const filteredArchive = archive
+                .filter(item => filterYear.value === 'all' || new Date(item.filedOn).getFullYear().toString() === filterYear.value)
+                .filter(item => filterType.value === 'all' || item.category === filterType.value)
+                .filter(item => filterStatus.value === 'all' || item.status === filterStatus.value)
+                .sort((a,b) => new Date(b.filedOn) - new Date(a.filedOn));
+            if (filteredArchive.length === 0) {
+                archiveBody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-500">No matching records found.</td></tr>';
+                return;
+            }
+            filteredArchive.forEach(item => {
+                archiveBody.innerHTML += `<tr class="bg-white border-b hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">${item.type}</td><td class="px-4 py-3 text-slate-600">${formatDate(item.filedOn)}</td><td class="px-4 py-3"><span class="status-pill ${getStatusPill(item.status)}">${item.status}</span></td><td class="px-4 py-3 flex items-center gap-2"><button class="text-xs font-semibold text-blue-600 hover:underline">Download PDF</button><span class="text-slate-300">|</span><button class="text-xs font-semibold text-blue-600 hover:underline">View Audit Trail</button></td></tr>`;
+            });
+        };
+        const renderNotifications = () => {
+            notificationsList.innerHTML = '';
+            const iconSvg = { alert: '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>', info: '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>', check: '<svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>' };
+            const colorClasses = { red: 'bg-red-50 text-red-700', blue: 'bg-blue-50 text-blue-700', green: 'bg-green-50 text-green-700' };
+            notifications.forEach(n => {
+                notificationsList.innerHTML += `<li class="flex items-start gap-3"><div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${colorClasses[n.color]}">${iconSvg[n.icon]}</div><div><p class="text-sm text-slate-800">${n.text}</p><p class="text-xs text-slate-500">${n.time}</p></div></li>`;
+            });
+        };
+        const renderUsers = () => {
+            userList.innerHTML = '';
+            users.forEach(user => {
+                const taskCount = upcomingFilings.filter(f => f.assignedTo === user.id && f.status !== 'Filed').length;
+                userList.innerHTML += `<div class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50"><div class="flex items-center gap-3"><img src="https://placehold.co/36x36/E2E8F0/475569?text=${user.avatar}" alt="${user.name}" class="w-9 h-9 rounded-full"><div><p class="text-sm font-semibold text-slate-800">${user.name}</p><p class="text-xs text-slate-500">${user.role}</p></div></div><button data-user-id="${user.id}" class="reassign-btn text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full hover:bg-blue-200">${taskCount} Tasks</button></div>`;
+            });
+            addReassignEventListeners();
+        };
+        
+        uploadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formName = new FormData(e.target).get('form-name');
+            archive.push({ id: Date.now(), type: formName, category: formName.split(' ')[0], filedOn: SIMULATED_CURRENT_DATE.toISOString().split('T')[0], status: 'Filed' });
+            renderArchive();
+            uploadSuccessMsg.classList.remove('hidden');
+            setTimeout(() => uploadSuccessMsg.classList.add('hidden'), 3000);
+            e.target.reset();
+            fileNameDisplay.textContent = '';
+        });
+        fileUploadInput.addEventListener('change', function() { fileNameDisplay.textContent = this.files.length > 0 ? this.files[0].name : ''; });
+        filterYear.addEventListener('change', renderArchive);
+        filterType.addEventListener('change', renderArchive);
+        filterStatus.addEventListener('change', renderArchive);
+        
+        function addReassignEventListeners() {
+            document.querySelectorAll('.reassign-btn').forEach(button => button.addEventListener('click', function() { openReassignModal(parseInt(this.dataset.userId)); }));
+        }
+        closeModalBtn.addEventListener('click', closeReassignModal);
+        cancelReassignBtn.addEventListener('click', closeReassignModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeReassignModal(); });
+
+        function openReassignModal(userId) {
+            const user = getUserById(userId);
+            if (!user) return;
+            modalUserName.textContent = user.name;
+            modalTaskList.innerHTML = '';
+            const tasks = upcomingFilings.filter(f => f.assignedTo === userId && f.status !== 'Filed');
+            if (tasks.length === 0) {
+                 modalTaskList.innerHTML = '<p class="text-sm text-slate-500 text-center py-4">No pending tasks to reassign.</p>';
+            } else {
+                tasks.forEach(task => {
+                    let optionsHtml = users.filter(u => u.id !== userId).map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+                    modalTaskList.innerHTML += `<div class="p-3 bg-slate-50 rounded-lg flex justify-between items-center"><p class="text-sm text-slate-800">${task.type}</p><select data-task-id="${task.id}" class="reassign-select text-xs border border-slate-300 rounded-md px-2 py-1 focus:ring-blue-500 focus:border-blue-500"><option value="">Reassign to...</option>${optionsHtml}</select></div>`;
+                });
+            }
+            modal.classList.add('active');
+        }
+        function closeReassignModal() { modal.classList.remove('active'); }
+        
+        confirmReassignBtn.addEventListener('click', function() {
+            document.querySelectorAll('.reassign-select').forEach(select => {
+                const taskId = parseInt(select.dataset.taskId);
+                const newUserId = parseInt(select.value);
+                if (taskId && newUserId) {
+                    const taskIndex = upcomingFilings.findIndex(t => t.id === taskId);
+                    if (taskIndex > -1) upcomingFilings[taskIndex].assignedTo = newUserId;
+                }
+            });
+            renderUpcomingFilings();
+            renderUsers();
+            closeReassignModal();
+        });
+
+        function initDashboard() {
+            currentDateEl.textContent = SIMULATED_CURRENT_DATE.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            renderUpcomingFilings();
+            renderArchive();
+            renderNotifications();
+            renderUsers();
+        }
+
+        initDashboard();
+    });
+    </script>
+</body>
+</html>
